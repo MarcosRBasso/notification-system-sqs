@@ -75,6 +75,24 @@ Abra terminais distintos e execute os comandos abaixo na ordem:
 
 **Terminal 3 (Teste): npm run test:flow**
 
+## 🌐 Deploy & Manutenção (Production Ready)
+
+Para garantir que o ecossistema de notificações permaneça online e recupere de falhas automaticamente, a estratégia de deploy adotada é a utilização do **PM2 (Process Manager 2)**, devido à sua eficácia, simplicidade e robustez na gestão de processos Node.js.
+
+### 1. Gestão de Processos com PM2
+O PM2 é utilizado para monitorar e manter os serviços `Producer` (API) e `Worker` ativos em background. Caso algum serviço sofra um crash por erro inesperado, o PM2 realiza o auto-healing, reiniciando-o instantaneamente.
+
+**Comandos de Inicialização:**
+```bash
+# Inicia a API e o Worker com nomes identificáveis
+pm2 start src/producer.js --name "notif-producer"
+pm2 start src/worker.js --name "notif-worker"
+
+# Configura a persistência para o boot do sistema
+pm2 startup
+pm2 save
+```
+
 ## 📺 Demonstrativo de Funcionamento
 
 O sistema opera de forma totalmente assíncrona, multicanal e auditável. Abaixo, detalhamos o fluxo real de execução através dos logs do ecossistema:
