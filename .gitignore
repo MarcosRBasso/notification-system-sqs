@@ -1,5 +1,13 @@
+# Dependências
 node_modules/
+
+# Banco de Dados (DBA Rule)
+*.sqlite3
+*.db
+
+# Credenciais e Segredos (Security First)
 .env
-.vscode/
-dist/
-*.log
+firebase-service-account.json
+
+# Logs do Sistema
+npm-debug.log*
