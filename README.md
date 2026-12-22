@@ -1,3 +1,5 @@
+*Read this in [English](./README.en.md).*
+
 # 🔔 Notification Hub - AWS SQS + Firebase + Twilio + SQLite (Auditoria)
 
 Este projeto é uma solução de mensageria assíncrona robusta e **multicanal**, projetada para demonstrar uma arquitetura moderna de microsserviços. O sistema utiliza uma fila de mensagens para garantir que notificações críticas sejam entregues via **Push (Firebase)** e **WhatsApp (Twilio)** com alta disponibilidade e rastreabilidade total.
