@@ -129,6 +129,7 @@ After sending, with the tracking IDs:
 ## 🧠 Engineering highlights
 
 * **Two channels:** each notification goes out by push and WhatsApp. An error in one channel does not stop the other.
+* **At-least-once delivery:** a message leaves the queue only after Firebase and Twilio accept it and the log is saved. If one channel fails, the message is retried and only that channel is sent again. In production, set up a **dead-letter queue** in SQS to limit the number of attempts.
 * **Long polling:** with `WaitTimeSeconds: 20`, the worker makes fewer empty requests to SQS, which lowers cost.
 * **Horizontal scaling:** because the queue decouples the two sides, more workers can be added without changing the API.
 * **Provider tracing:** `firebase_id` and `twilio_sid` are stored together, so a single SQLite query is enough to look up a delivery in the providers' consoles.

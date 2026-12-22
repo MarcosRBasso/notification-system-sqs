@@ -141,7 +141,7 @@ Através do script de relatório, é possível monitorar o estado do banco. O si
 
 * **Estratégia Multicanal (Push & WhatsApp):** O sistema não depende de um único canal. Ele utiliza o **Firebase Cloud Messaging (FCM)** para notificações instantâneas em dispositivos móveis e a **API do Twilio** para mensagens de alta prioridade via WhatsApp, aumentando a taxa de leitura e o alcance da comunicação.
 
-* **Garantia de Entrega (At-Least-Once):** A mensagem só é deletada da fila SQS após a confirmação positiva de recebimento de ambos os provedores (Firebase/Twilio) e a devida persistência no log de auditoria. Isso evita "buracos" de informação em caso de falha sistêmica durante o processamento.
+* **Garantia de Entrega (At-Least-Once):** A mensagem só é deletada da fila SQS após a confirmação positiva de recebimento de ambos os provedores (Firebase/Twilio) e a devida persistência no log de auditoria. Isso evita "buracos" de informação em caso de falha sistêmica durante o processamento. Se um canal falhar, a mensagem volta à fila e só esse canal é reenviado. Em produção, configure uma **Dead Letter Queue** na fila SQS para limitar as tentativas.
 
 * **Resiliência e Custo-Eficiência:** Implementação de **Long Polling (WaitTimeSeconds: 20)** na comunicação com a AWS SQS. Essa técnica reduz drasticamente o número de requisições vazias, otimizando os custos de infraestrutura e reduzindo a latência no recebimento de novas mensagens.
 
